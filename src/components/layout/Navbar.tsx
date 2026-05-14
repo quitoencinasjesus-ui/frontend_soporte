@@ -14,18 +14,17 @@ export const Navbar = () => {
         <p className="text-xs text-slate-400 font-medium">Panel de Control Operativo</p>
       </div>
       
-      <div className="flex items-center gap-6">
-        <div className="flex items-center gap-3">
-          <div className="text-right">
-            <p className="text-sm font-bold text-slate-700 leading-none">{user?.nombre}</p>
-            <p className={`text-[11px] font-semibold uppercase mt-1 tracking-[0.2em] ${colorClass}`}>{rol?.nombre}</p>
-            <p className="text-[10px] text-slate-400 uppercase mt-1">{ubicacion?.nombre}</p>
-          </div>
-          <div className={`w-12 h-12 bg-gradient-to-br ${isSistemas ? 'from-sky-600 to-sky-700' : 'from-sky-400 to-slate-600'} rounded-2xl flex items-center justify-center text-white font-black shadow-lg shadow-slate-900/10`}>
+      <div className="flex items-center gap-8">
+        <div className="flex items-center gap-4 px-4 py-2 rounded-2xl bg-slate-50 border border-slate-200 hover:bg-slate-100 transition-all duration-200 cursor-pointer">
+          <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${isSistemas ? 'from-sky-600 to-sky-700' : 'from-sky-400 to-slate-600'} flex items-center justify-center text-white font-black shadow-md border border-slate-300/50`}>
             {user?.nombre.split(' ').map(n => n[0]).join('')}
           </div>
+          <div className="text-left">
+            <p className="text-sm font-bold text-slate-700 leading-tight">{user?.nombre}</p>
+            <p className="text-[10px] text-slate-500 uppercase tracking-[0.1em] mt-0.5">{rol?.nombre} • {ubicacion?.nombre}</p>
+          </div>
         </div>
-        <button onClick={logout} className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">Salir</button>
+        <button onClick={logout} className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition-all duration-200">Salir</button>
       </div>
     </header>
   );

@@ -53,6 +53,26 @@ export interface EstadoEquipo {
   color: string;
 }
 
+// Soporte Técnico
+export interface Soporte {
+  id: number;
+  hardwareId: number;
+  nombreEquipo: string;
+  codigoPatrimonial: string;
+  marca: string;
+  modelo: string;
+  serie: string;
+  areaUsuaria: string;
+  responsable: string;
+  problemaReportado: string;
+  diagnosticoTecnico: string;
+  solucionAplicada: string;
+  estadoEquipo: string;
+  observaciones: string;
+  fecha: string;
+  usuarioId: number;
+}
+
 // Hardware ya existente
 export interface Hardware {
   id: number;
@@ -64,4 +84,23 @@ export interface Hardware {
   estado: string;
   ubicacionId?: number;
   especificaciones?: string;
+}
+
+// Ficha de Baja - Formato Administrativo Hospitalario
+export interface FichaBaja {
+  id: number;
+  inventario: string;
+  descripcion: string;
+  marca: string;
+  modelo: string;
+  serie: string;
+  fecha: string;
+  seccionI: boolean; // Deterioro del bien
+  seccionIII: boolean; // Pérdida parcial
+  seccionIV: boolean; // Pérdida total
+  seccionVI: boolean; // Obsolescencia
+  seccionVII: boolean; // Baja de inventario
+  fundamentacion: string;
+  usuarioId: number;
+  historialSoportes: Soporte[];
 }

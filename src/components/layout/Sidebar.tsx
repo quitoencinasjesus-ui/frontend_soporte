@@ -47,20 +47,20 @@ export const Sidebar = () => {
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 bg-sky-500 rounded-xl flex items-center justify-center text-white font-black">IT</div>
           <div>
-            <h2 className="text-2xl font-manrope font-black text-white tracking-tighter uppercase">SISTEMA IT</h2>
+            <h2 className="text-2xl font-manrope font-black text-white tracking-tighter uppercase">SIGEP-REZOLA</h2>
             <p className="text-sm font-inter text-slate-400 uppercase tracking-[0.2em]">REZOLA</p>
           </div>
         </div>
       </div>
 
-      <div className="mb-8 rounded-[2rem] border border-slate-800 bg-slate-900/80 p-5 shadow-lg shadow-slate-950/20">
-        <div className="flex items-center gap-4">
-          <div className="w-14 h-14 rounded-3xl bg-sky-500 flex items-center justify-center text-xl font-black text-white shadow-lg">
+      <div className="mb-8 rounded-2xl border border-slate-700/60 bg-slate-900/50 p-4 shadow-lg shadow-slate-950/30 hover:bg-slate-900/70 transition-all duration-200">
+        <div className="flex items-center gap-3">
+          <div className="w-12 h-12 rounded-full bg-gradient-to-br from-sky-500 to-sky-600 flex items-center justify-center text-sm font-black text-white shadow-md border border-sky-400/30">
             {user?.nombre.split(' ').map((n) => n[0]).join('')}
           </div>
-          <div>
-            <p className="text-base font-manrope font-black text-white leading-none">{user?.nombre}</p>
-            <p className="text-xs font-inter uppercase tracking-[0.24em] text-sky-200 mt-2">{rol?.nombre}</p>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-manrope font-bold text-white leading-tight truncate">{user?.nombre}</p>
+            <p className="text-[10px] font-inter uppercase tracking-[0.1em] text-slate-400 mt-1">{rol?.nombre}</p>
           </div>
         </div>
       </div>

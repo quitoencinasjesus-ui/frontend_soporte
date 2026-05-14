@@ -8,7 +8,7 @@ export const EstadosPage = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
       <div>
-        <h1 className="text-3xl font-black text-slate-900 tracking-tighter uppercase">Estados de Equipo</h1>
+        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight uppercase">Estados de Equipo</h1>
         <p className="text-slate-500 font-bold italic">Condiciones operativas del parque TI.</p>
       </div>
 

@@ -119,7 +119,7 @@ export const InventoryFormPage = () => {
             type="submit"
             className="w-full bg-sky-600 text-white p-5 rounded-[20px] font-black text-sm transition-all shadow-2xl hover:bg-sky-700 hover:shadow-sky-200 uppercase tracking-[0.2em] mt-4 italic"
           >
-            Guardar en SISTEMA IT - REZOLA
+            Guardar en SIGEP-REZOLA
           </button>
         </form>
       </div>

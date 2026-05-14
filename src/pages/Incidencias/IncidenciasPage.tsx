@@ -11,7 +11,7 @@ export const IncidenciasPage = () => {
     <div className="space-y-8 animate-in fade-in duration-700">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tighter uppercase">Incidencias</h1>
+          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight uppercase">Incidencias</h1>
           <p className="text-slate-500 font-bold italic">Gestión de problemas técnicos reportados</p>
         </div>
         <button className="bg-sky-600 text-white px-6 py-3 rounded-2xl font-bold hover:bg-sky-700 transition">

@@ -10,8 +10,8 @@ export const DashboardPage = () => {
       <div className="space-y-8 animate-in fade-in duration-700">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-manrope font-black text-slate-900 tracking-tighter uppercase">Panel de Control Administrativo</h1>
-            <p className="text-slate-500 font-inter font-bold italic">SISTEMA IT - REZOLA | {user?.nombre} - {ubicacion?.nombre} | Hospital Regional Rezola | Ing. Oscar Palomino Garcia</p>
+            <h1 className="text-3xl font-manrope font-extrabold text-slate-900 tracking-tight uppercase">Panel de Control Administrativo</h1>
+            <p className="text-slate-500 font-inter font-bold italic">SIGEP-REZOLA | {user?.nombre} - {ubicacion?.nombre} | Hospital Rezola Cañete | Ing. Oscar Palomino</p>
           </div>
           <div className="bg-sky-600 text-white px-4 py-2 rounded-xl text-[10px] font-inter font-black uppercase tracking-widest shadow-lg shadow-sky-200">
             Actualizado: Mayo 2026
@@ -61,7 +61,7 @@ export const DashboardPage = () => {
       <div className="space-y-8 animate-in fade-in duration-700">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <h1 className="text-3xl font-black text-slate-900 tracking-tighter uppercase">Panel de Soporte Técnico</h1>
+            <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight uppercase">Panel de Soporte Técnico</h1>
             <p className="text-slate-500 font-bold italic">Bienvenido {user?.nombre} | Área: {ubicacion?.nombre} | Técnico de Soporte y Redes</p>
           </div>
           <div className="bg-emerald-600 text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-emerald-200">

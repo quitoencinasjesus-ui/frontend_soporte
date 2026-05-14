@@ -19,7 +19,7 @@ export const UsuariosPage = () => {
     <div className="space-y-8 animate-in fade-in duration-700">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tighter uppercase">Usuarios TI</h1>
+          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight uppercase">Usuarios TI</h1>
           <p className="text-slate-500 font-bold italic">Gestión de identidades internas</p>
         </div>
         <div className="w-full md:w-96">

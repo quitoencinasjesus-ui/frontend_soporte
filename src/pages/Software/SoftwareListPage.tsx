@@ -36,7 +36,7 @@ export const SoftwareListPage = () => {
         {/* Header */}
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div>
-            <h1 className="text-4xl font-manrope font-black text-slate-900 tracking-tighter uppercase">Inventario de Software</h1>
+            <h1 className="text-3xl font-manrope font-extrabold text-slate-900 tracking-tight uppercase">SIGEP-REZOLA | Inventario de Software</h1>
             <p className="text-slate-600 font-inter font-medium mt-2">Gestión integral de plataformas TI hospitalarias</p>
             <div className="flex items-center gap-2 mt-3">
               <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>

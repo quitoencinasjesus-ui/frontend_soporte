@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 // 1. Importamos el servicio desde tu archivo api.ts
 import { inventoryService } from '../../services/api'; 
+import { SoporteForm } from '../../components/SoporteForm';
+import { SoporteFicha } from '../../components/SoporteFicha';
+import { Hardware, Soporte } from '../../types'; 
 
 export const InventoryListPage = () => {
   // 2. Traemos la data real del Hospital usando el servicio
@@ -9,8 +12,32 @@ export const InventoryListPage = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('Todos');
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedHardware, setSelectedHardware] = useState<Hardware | null>(null);
+  const [isSoporteModalOpen, setIsSoporteModalOpen] = useState(false);
+  const [isFichaModalOpen, setIsFichaModalOpen] = useState(false);
+  const [selectedSoporte, setSelectedSoporte] = useState<Soporte | null>(null);
 
   const categories = ['Todos', 'PC', 'Laptop', 'Impresora', 'Switch', 'Router', 'Equipo de Red', 'Dispositivo Tecnológico'];
+
+  const handleRegistrarSoporte = (hardware: Hardware) => {
+    setSelectedHardware(hardware);
+    setIsSoporteModalOpen(true);
+  };
+
+  const handleGenerarFicha = (hardware: Hardware) => {
+    const soportes = inventoryService.getSoporteByHardware(hardware.id);
+    if (soportes.length > 0) {
+      setSelectedSoporte(soportes[soportes.length - 1]); // Último soporte
+      setIsFichaModalOpen(true);
+    } else {
+      alert('No hay registros de soporte para este equipo.');
+    }
+  };
+
+  const handleSoporteSaved = () => {
+    // Forzar re-render actualizando el estado
+    setSearchTerm(searchTerm);
+  };
 
   const filteredList = hardwareList.filter(item => {
     const matchesSearch = item.patrimonio.toLowerCase().includes(searchTerm.toLowerCase());
@@ -22,8 +49,8 @@ export const InventoryListPage = () => {
     <div className="animate-in fade-in duration-500">
       <div className="flex justify-between items-center mb-10">
         <div>
-          <h1 className="text-2xl font-manrope font-black text-slate-900 tracking-tighter uppercase">Inventario de Hardware</h1>
-          <p className="text-sm font-inter text-slate-500 font-bold italic">Área responsable: INFORMATICA</p>
+          <h1 className="text-3xl font-manrope font-extrabold text-slate-900 tracking-tight uppercase">SIGEP-REZOLA | Inventario de Hardware</h1>
+          <p className="text-sm font-inter text-slate-500 font-bold italic">Área responsable: INFORMÁTICA</p>
         </div>
         <button 
           onClick={() => setIsModalOpen(true)}
@@ -65,6 +92,7 @@ export const InventoryListPage = () => {
               <th className="p-6 text-[10px] font-inter font-black text-slate-400 uppercase tracking-widest">Modelo / Serie</th>
               <th className="p-6 text-[10px] font-inter font-black text-slate-400 uppercase tracking-widest">Cód. Patrimonial</th>
               <th className="p-6 text-[10px] font-inter font-black text-slate-400 uppercase tracking-widest">Estado</th>
+              <th className="p-6 text-[10px] font-inter font-black text-slate-400 uppercase tracking-widest">Acciones</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100">
@@ -85,6 +113,22 @@ export const InventoryListPage = () => {
                   <span className="bg-green-100 text-green-700 px-3 py-1 rounded-lg text-[9px] font-inter font-black uppercase italic">
                     {item.estado}
                   </span>
+                </td>
+                <td className="p-6">
+                  <div className="flex gap-2">
+                    <button 
+                      onClick={() => handleRegistrarSoporte(item)}
+                      className="bg-blue-600 text-white px-3 py-1 rounded text-xs font-inter font-bold hover:bg-blue-700 transition-colors"
+                    >
+                      Registrar Soporte
+                    </button>
+                    <button 
+                      onClick={() => handleGenerarFicha(item)}
+                      className="bg-green-600 text-white px-3 py-1 rounded text-xs font-inter font-bold hover:bg-green-700 transition-colors"
+                    >
+                      Generar Ficha
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))}
@@ -110,6 +154,23 @@ export const InventoryListPage = () => {
             <button onClick={() => setIsModalOpen(false)} className="mt-4 text-sky-600 hover:text-sky-800 font-inter">Cerrar</button>
           </div>
         </div>
+      )}
+
+      {/* Modal para Soporte */}
+      {isSoporteModalOpen && selectedHardware && (
+        <SoporteForm 
+          hardware={selectedHardware} 
+          onClose={() => setIsSoporteModalOpen(false)} 
+          onSave={handleSoporteSaved} 
+        />
+      )}
+
+      {/* Modal para Ficha */}
+      {isFichaModalOpen && selectedSoporte && (
+        <SoporteFicha 
+          soporte={selectedSoporte} 
+          onClose={() => setIsFichaModalOpen(false)} 
+        />
       )}
     </div>
   );

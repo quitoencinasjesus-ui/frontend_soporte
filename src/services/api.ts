@@ -1,6 +1,6 @@
 // src/services/api.ts
 
-import { Usuario, Rol, Ubicacion, HistorialMovimiento, Hardware, Software, EstadoEquipo } from '../types';
+import { Usuario, Rol, Ubicacion, HistorialMovimiento, Hardware, Software, EstadoEquipo, Soporte } from '../types';
 
 // Estos son los datos de tu Excel de HARDWARE (Hospital Rezola)
 const HARDWARE_DATABASE: Hardware[] = [
@@ -48,8 +48,8 @@ const HARDWARE_DATABASE: Hardware[] = [
 
 // Mock data para las nuevas tablas
 const USUARIOS_DATABASE: Usuario[] = [
-  { id: 1, nombre: 'Admin Soporte', email: 'admin@rezola.gob.pe', username: 'admin', password: 'Admin123!', rolId: 1, ubicacionId: 1, activo: true },
-  { id: 2, nombre: 'Técnico Soporte', email: 'soporte@rezola.gob.pe', username: 'tecnico', password: 'Soporte123!', rolId: 2, ubicacionId: 4, activo: true }
+  { id: 1, nombre: 'Coordinador TI', email: 'coord-ti@rezola.gob.pe', username: 'coordti', password: 'Admin123!', rolId: 1, ubicacionId: 1, activo: true },
+  { id: 2, nombre: 'Técnico de Redes', email: 'redes@rezola.gob.pe', username: 'tecnico', password: 'Soporte123!', rolId: 2, ubicacionId: 4, activo: true }
 ];
 
 const ROLES_DATABASE: Rol[] = [
@@ -58,16 +58,16 @@ const ROLES_DATABASE: Rol[] = [
 ];
 
 const UBICACIONES_DATABASE: Ubicacion[] = [
-  { id: 1, nombre: 'Data Center', area: 'Sistemas', descripcion: 'Centro de datos principal del hospital con servidores críticos' },
-  { id: 2, nombre: 'Enfermería', area: 'Médica', descripcion: 'Área de enfermería con equipos médicos y administrativos' },
+  { id: 1, nombre: 'Centro de Cómputo', area: 'Sistemas', descripcion: 'Centro de datos principal del hospital con servidores críticos' },
+  { id: 2, nombre: 'Enfermería Central', area: 'Médica', descripcion: 'Área de enfermería con equipos médicos y administrativos' },
   { id: 3, nombre: 'Admisión', area: 'Administrativa', descripcion: 'Zona de admisión y recepción de pacientes' },
-  { id: 4, nombre: 'Central de Cómputo', area: 'Sistemas', descripcion: 'Sala de servidores y equipos de red principales' }
+  { id: 4, nombre: 'Sala de Servidores', area: 'Sistemas', descripcion: 'Sala de servidores y equipos de red principales' }
 ];
 
 const SOFTWARE_DATABASE: Software[] = [
-  { id: 1, nombre: 'MS Office 365', version: '2021', licencia: 'Por Usuario', plataforma: 'Windows', estado: 'Activo', vigencia: '2025-12-31', responsable: 'Admin Soporte', categoria: 'Oficina', equipoAsignado: 'PCs Administrativos' },
-  { id: 2, nombre: 'SIAF', version: '2.5', licencia: 'Central', plataforma: 'Web', estado: 'Activo', vigencia: '2026-06-30', responsable: 'Sistemas', categoria: 'Médico', equipoAsignado: 'Servidor Central' },
-  { id: 3, nombre: 'Firma Digital', version: '1.0', licencia: 'Empresa', plataforma: 'Web', estado: 'Vencido', vigencia: '2024-11-12', responsable: 'Sistemas', categoria: 'Seguridad', equipoAsignado: 'Estación de Firma' }
+  { id: 1, nombre: 'MS Office 365', version: '2021', licencia: 'Por Usuario', plataforma: 'Windows', estado: 'Activo', vigencia: '2025-12-31', responsable: 'Coordinador TI', categoria: 'Oficina', equipoAsignado: 'PCs Administrativos' },
+  { id: 2, nombre: 'SIAF', version: '2.5', licencia: 'Central', plataforma: 'Web', estado: 'Activo', vigencia: '2026-06-30', responsable: 'Sistemas Hospitalarios', categoria: 'Médico', equipoAsignado: 'Servidor Central' },
+  { id: 3, nombre: 'Firma Digital', version: '1.0', licencia: 'Empresa', plataforma: 'Web', estado: 'Vencido', vigencia: '2024-11-12', responsable: 'Sistemas Hospitalarios', categoria: 'Seguridad', equipoAsignado: 'Estación de Firma' }
 ];
 
 const ESTADOS_DATABASE: EstadoEquipo[] = [
@@ -77,9 +77,30 @@ const ESTADOS_DATABASE: EstadoEquipo[] = [
 ];
 
 const HISTORIAL_DATABASE: HistorialMovimiento[] = [
-  { id: 1, usuarioId: 1, hardwareId: 1, accion: 'Registro', fecha: '2026-05-10 09:20', detalles: 'Firewall Cisco agregado' },
-  { id: 2, usuarioId: 2, hardwareId: 3, accion: 'Actualización', fecha: '2026-05-09 15:40', detalles: 'Cámara CCTV revisada' },
-  { id: 3, usuarioId: 1, hardwareId: 2, accion: 'Traslado', fecha: '2026-05-08 11:05', detalles: 'Controlador movido a sala de servidores' }
+  { id: 1, usuarioId: 1, hardwareId: 1, accion: 'Registro', fecha: '2026-05-10 09:20', detalles: 'Firewall Cisco agregado al hospital' },
+  { id: 2, usuarioId: 2, hardwareId: 3, accion: 'Actualización', fecha: '2026-05-09 15:40', detalles: 'Cámara CCTV de ingreso revisada' },
+  { id: 3, usuarioId: 1, hardwareId: 2, accion: 'Traslado', fecha: '2026-05-08 11:05', detalles: 'Controlador movido a sala de servidores hospitalarios' }
+];
+
+const SOPORTE_DATABASE: Soporte[] = [
+  {
+    id: 1,
+    hardwareId: 1,
+    nombreEquipo: 'Firewall Perimetral',
+    codigoPatrimonial: '3834',
+    marca: 'CISCO',
+    modelo: 'FPR-1140',
+    serie: 'JMX2334X0W0',
+    areaUsuaria: 'Sistemas',
+    responsable: 'Coordinador TI',
+    problemaReportado: 'Falla en conectividad de red del hospital',
+    diagnosticoTecnico: 'Interferencia en configuración VLAN de servicios críticos',
+    solucionAplicada: 'Ajuste de rutas y restablecimiento de sesiones',
+    estadoEquipo: 'Normal',
+    observaciones: 'Monitoreo estable tras intervención',
+    fecha: '2026-05-12',
+    usuarioId: 1
+  }
 ];
 
 // Este objeto es el que exporta las funciones para usar en tus páginas
@@ -107,6 +128,38 @@ export const inventoryService = {
     return HISTORIAL_DATABASE;
   },
   
+  // Soporte Técnico
+  getSoporte: () => {
+    return SOPORTE_DATABASE;
+  },
+  getSoporteByHardware: (hardwareId: number) => {
+    return SOPORTE_DATABASE.filter(s => s.hardwareId === hardwareId);
+  },
+  addSoporte: (soporte: Omit<Soporte, 'id'>, usuarioId: number) => {
+    const newId = SOPORTE_DATABASE.length + 1;
+    const newSoporte = { ...soporte, id: newId };
+    SOPORTE_DATABASE.push(newSoporte);
+    
+    // Actualizar estado del hardware si cambió
+    const hardware = HARDWARE_DATABASE.find(h => h.id === soporte.hardwareId);
+    if (hardware && hardware.estado !== soporte.estadoEquipo) {
+      hardware.estado = soporte.estadoEquipo;
+    }
+    
+    // Registrar en historial
+    HISTORIAL_DATABASE.push({
+      id: HISTORIAL_DATABASE.length + 1,
+      usuarioId,
+      hardwareId: soporte.hardwareId,
+      accion: 'Soporte',
+      fecha: new Date().toISOString(),
+      detalles: `Soporte registrado para ${soporte.nombreEquipo}`
+    });
+    
+    console.log("Soporte registrado:", newSoporte);
+    return { success: true, soporte: newSoporte };
+  },
+  
   // Función para cuando quieras agregar uno nuevo desde el formulario
   addHardware: (item: Hardware, usuarioId: number) => {
     const newId = HARDWARE_DATABASE.length + 1;
@@ -123,7 +176,7 @@ export const inventoryService = {
       detalles: `Equipo ${item.tipo} registrado`
     });
     
-    console.log("Guardando en SISTEMA IT - REZOLA...", newHardware);
+    console.log("Guardando en SIGEP-REZOLA...", newHardware);
     return { success: true };
   },
 

@@ -14,7 +14,7 @@ export const InventoryListPage = () => {
     <div className="animate-in fade-in duration-500">
       <div className="flex justify-between items-center mb-10">
         <div>
-          <h1 className="text-2xl font-black text-slate-900 tracking-tighter uppercase">Inventario de Hardware</h1>
+          <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight uppercase">SIGEP-REZOLA | Detalle de Hardware</h1>
           <p className="text-sm text-slate-500 font-bold italic">Área responsable: INFORMATICA</p>
         </div>
         <button className="bg-slate-900 text-white px-6 py-3 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-indigo-600 transition-all shadow-xl shadow-slate-200">

@@ -40,7 +40,7 @@ export const Layout = () => {
               </div>
               <h1 className="text-4xl font-inter font-bold text-white leading-tight tracking-tight mb-3">Iniciar Sesión</h1>
               <p className="text-white/70 text-base font-inter font-medium leading-relaxed">Acceso seguro al sistema de soporte TI</p>
-              <p className="text-white/50 text-sm font-inter font-normal mt-2">Hospital Regional Rezola</p>
+              <p className="text-white/50 text-sm font-inter font-normal mt-2">Hospital Rezola Cañete</p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-8">
@@ -94,7 +94,7 @@ export const Layout = () => {
             </form>
 
             <div className="mt-8 text-center">
-              <p className="text-sm text-white/50 font-inter font-medium">Sistema de Gestión TI • Hospital Regional Rezola</p>
+              <p className="text-sm text-white/50 font-inter font-medium">SIGEP-REZOLA • Hospital Rezola Cañete</p>
             </div>
           </div>
         </div>

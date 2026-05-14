@@ -4,7 +4,7 @@ export const ReportesPage = () => {
   return (
     <div className="space-y-8 animate-in fade-in duration-700">
       <div>
-        <h1 className="text-3xl font-black text-slate-900 tracking-tighter uppercase">Reportes del Sistema</h1>
+        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight uppercase">Reportes del Sistema</h1>
         <p className="text-slate-500 font-bold italic">Análisis y estadísticas del parque TI hospitalario</p>
       </div>
 
